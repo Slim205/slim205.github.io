@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>Slim Barkallah: Publications</title>
+    <meta name="description" content="Publications of Slim Barkallah, M.S. Student at Stanford ICME">
+    <link rel="canonical" href="https://slim205.github.io/publications.html">
+    <link rel="icon" href="./favicon.ico" sizes="32x32">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Same type and accent as the SketchPlay / LeanEvolve blog pages:
+           Spectral for the name and headings, Inter for text, ultramarine accent. */
+        :root {
+            --bg: #ffffff;
+            --ink: #16171d;
+            --muted: #5c6070;
+            --line: #e6e7ee;
+            --accent: #1d2bd8;
+            --tint: #f3f4fe;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0e0f17;
+                --ink: #e8e9f1;
+                --muted: #a0a4b6;
+                --line: #272a3a;
+                --accent: #919cff;
+                --tint: #171a33;
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16.5px/1.62 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        /* Same width and outer spacing as the current index.html */
+        .wrap {
+            max-width: 50rem;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem 4rem;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+        h1, h2 {
+            font-family: "Spectral", Georgia, serif;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+        }
+
+        /* Intro: name, links, bio on the left; photo on the right */
+        .intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 11.5rem;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 6vw, 3rem);
+            line-height: 1.05;
+            margin: 0 0 1rem;
+        }
+
+        .social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0 0 1.5rem;
+        }
+
+        .social a {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            color: var(--accent);
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .social a:hover {
+            background: var(--tint);
+            border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+        }
+
+        .social svg { width: 17px; height: 17px; }
+        .social svg path { fill: currentColor; }
+
+        .intro p { margin: 0; }
+        .intro p + p { margin-top: 0.9rem; }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            outline: 1px solid var(--line);
+            outline-offset: 5px;
+        }
+
+        .status {
+            margin: 1.75rem 0 0;
+            padding: 0.8rem 1.1rem;
+            background: var(--tint);
+            border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+            border-radius: 12px;
+        }
+
+        .status b { color: var(--ink); font-weight: 600; }
+
+        /* Sections */
+        section { margin-top: 2.5rem; }
+
+        h2 {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 1.5rem;
+            margin: 0 0 1rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        h2 .more {
+            font: 500 0.82rem/1 "Inter", sans-serif;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+
+        .title { font-weight: 600; color: var(--ink); }
+        a.title:hover { color: var(--accent); }
+
+        .pub { margin: 0 0 1.5rem; }
+        .pub .authors { color: var(--muted); font-size: 0.95em; }
+        .pub .authors b { color: var(--ink); font-weight: 600; }
+
+        .tag {
+            display: inline-block;
+            margin-top: 0.4rem;
+            padding: 0.1rem 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--tint);
+            border-radius: 999px;
+        }
+
+        .note { color: var(--muted); font-size: 0.8rem; margin-left: 0.5rem; }
+
+        /* Project: thumbnail left, text right, same left edge as the publications */
+        .project {
+            display: grid;
+            grid-template-columns: 13.5rem minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .project .thumb img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            transition: border-color 0.15s;
+        }
+
+        .project .thumb:hover img { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+
+        .project .title { display: block; margin-bottom: 0.3rem; line-height: 1.35; }
+        .project p { margin: 0 0 0.7rem; }
+
+        .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+        .links .year { color: var(--muted); font-size: 0.85rem; margin-right: 0.25rem; }
+
+        .btn {
+            padding: 0.18rem 0.8rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+        @media (max-width: 640px) {
+            .intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+            .photo { order: -1; width: 8.5rem; }
+            .project { grid-template-columns: minmax(0, 1fr); }
+            .project .thumb { max-width: 22rem; }
+        }
+    
+        .back { margin: 0 0 1.25rem; font-size: 0.9rem; font-weight: 500; }
+
+        h1.page {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin: 0 0 1.4rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+    </style>
+</head>
+
+<body>
+<div class="wrap">
+
+    <p class="back"><a href="./">&larr; Slim Barkallah</a></p>
+
+    <h1 class="page">Publications</h1>
+
+        <div class="pub">
+            <a class="title" href="https://arxiv.org/abs/2605.20531">Pseudo-Formalization for Automatic Proof Verification</a><br>
+            <span class="authors"><b>Slim Barkallah</b><sup>*</sup>, Luke Bailey<sup>*</sup>, Kaiyue Wen<sup>*</sup>, Mohammed Abouzaid, Tengyu Ma</span><br>
+            <span class="tag">Preprint, 2026</span><span class="note"><sup>*</sup>Equal contribution</span>
+        </div>
+
+        <div class="pub">
+            <a class="title" href="https://neurips.cc/virtual/2025/loc/san-diego/131044">Veribench-FTP: A Formal Theorem Proving Benchmark in Lean 4 for Code Verification</a><br>
+            <span class="authors"><b>Slim Barkallah</b>, Srivatsava Daruru, Brando Miranda, Leni Aniva, Allen Nie, Sanmi Koyejo</span><br>
+            <span class="tag">5th Math-AI Workshop, NeurIPS 2025</span>
+        </div>
+
+</div>
+</body>
+</html>
